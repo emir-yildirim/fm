@@ -1,0 +1,21 @@
+<!doctype html>
+<meta charset="utf-8">
+<title>fm</title>
+
+<pre id="out"></pre>
+<form id="f">&gt; <input id="in" autofocus autocomplete="off"></form>
+<script>
+  const out = document.getElementById("out");
+  const inp = document.getElementById("in");
+  const ws  = new WebSocket("ws://" + location.host + "/main");
+
+  ws.onmessage = e => { out.textContent += e.data + "\n"; scrollTo(0, document.body.scrollHeight); };
+  ws.onclose   = () => { out.textContent += "\n[exited]\n"; };
+
+  document.getElementById("f").onsubmit = e => {
+    e.preventDefault();
+    out.textContent += "> " + inp.value + "\n";
+    ws.send(inp.value);
+    inp.value = "";
+  };
+</script>

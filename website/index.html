@@ -1,0 +1,53 @@
+<!DOCTYPE html>
+<html>
+	<head>
+		<title>fm - A file manager</title>
+	</head>
+	<body>
+		<h1>fm - A file manager</h1>
+		<p>
+			fm is a super simple GUI file manager built for Linux systems
+			<br>
+			It's main goal is to supply you with a command line based GUI file manager that isn't bloated, takes you to directory A to B, let's you do standard file and IO operations and not use your mouse
+			<br>
+			<br>
+			fm is written in C++ for the "backend", if you will, which handles the backend, by listing the directories executing your commands properly and stuff like that.
+			<br>
+			For the frontend, fm uses HTML and Javascript, to display what's the current output and spin up a WebSocket
+			<br>
+			For the GUI, fm uses webview, which displays localhost:8080, spun up by websocketd to a GUI window
+			<br>
+			<br>
+			The installation is simple, you just gotta follow these steps:
+		</p>
+		<h3>0. Installing the dependencies</h3>
+		<p>
+			Ensure you have make, gcc and webview and pkg-config in your machine
+			<br>
+			For ENux, run this to install make, gcc and webview pkg-config as root
+			<br>
+			<br>
+			<code>
+				pmm install make gcc libwebkit2gtk-4.1 pkg-config
+			</code>
+		</p>
+		<h3>1. Clone and install</h3>
+		<p>
+			Git clone the repository, compile and then install fm to your system
+			<br>
+			<br>
+			<code>
+				git clone https://github.com/emir-yildirim/fm
+				<br>
+				cd fm
+				<br>
+				make
+				<br>
+				make install
+			</code>
+			<br>
+			<br>
+			And voila, you are done
+		</p>
+	</body>
+</html>
